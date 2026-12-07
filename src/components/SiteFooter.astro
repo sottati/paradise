@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets"
+import logo from "@/assets/paradiseiso.png"
+import { cabinPath, cabins } from "@/data/catalog"
+import { site, whatsappUrl } from "@/data/site"
+
+const year = new Date().getFullYear()
+const linkClass =
+  "rounded-sm text-neutral-300 underline-offset-4 hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-white/60 focus-visible:outline-none"
+---
+
+<footer class="bg-neutral-950 text-neutral-100">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+    <div class="flex flex-col items-start gap-3">
+      <Image
+        src={logo}
+        alt=""
+        width={96}
+        height={96}
+        densities={[1, 2]}
+        class="size-24"
+      />
+      <p class="font-heading font-semibold">{site.legalName}</p>
+      <p class="text-sm text-neutral-300">Desde {site.foundingYear}</p>
+    </div>
+
+    <nav aria-labelledby="footer-cabanas">
+      <h2 id="footer-cabanas" class="mb-3 font-heading font-semibold">
+        Cabañas
+      </h2>
+      <ul role="list" class="space-y-2 text-sm">
+        <li>
+          <a href="/cabanas" class={linkClass}>
+            Todas las cabañas
+          </a>
+        </li>
+        {cabins.map((c) => (
+          <li>
+            <a href={cabinPath(c.slug)} class={linkClass}>
+              {c.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="mb-3 font-heading font-semibold">Contacto</h2>
+      <ul role="list" class="space-y-2 text-sm">
+        <li>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={linkClass}
+          >
+            WhatsApp {site.contact.whatsappDisplay}
+            <span class="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.contact.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={linkClass}
+          >
+            Instagram {site.contact.instagramHandle}
+            <span class="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.contact.googleMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={linkClass}
+          >
+            Ubicación en Google Maps
+            <span class="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-3 font-heading font-semibold">Para agentes</h2>
+      <ul role="list" class="space-y-2 text-sm">
+        <li>
+          <a href="/llms.txt" class={linkClass}>
+            llms.txt
+          </a>
+        </li>
+        <li>
+          <a href="/openapi.json" class={linkClass}>
+            API (OpenAPI)
+          </a>
+        </li>
+        <li>
+          <a
+            href="/.well-known/agent-skills/paradise-chapadmalal/SKILL.md"
+            class={linkClass}
+          >
+            Skill para agentes
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-neutral-800">
+    <p class="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-neutral-300 sm:px-6">
+      © {year} {site.name}. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+---
+import { cn } from "cn"
+import { MapPinIcon } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { site } from "@/data/site"
+
+const place = `${site.location.locality}, ${site.location.region}, ${site.location.countryName}.`
+const mapEmbed =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3136.462685327735!2d-57.65337590000001!3d-38.175925299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95851d1592f6455b%3A0x4565673369ada6ae!2sCaba%C3%B1as%20Paradise%20Chapadmalal!5e0!3m2!1ses-419!2sar!4v1761052904377!5m2!1ses-419!2sar"
+---
+
+<div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr]">
+  <div class="flex flex-col gap-4">
+    <p class="flex items-start gap-2 text-lg">
+      <MapPinIcon aria-hidden="true" className="mt-1 size-5 shrink-0" />
+      <span>{place}</span>
+    </p>
+    <p class="text-sm text-muted-foreground">
+      Entre el campo y el mar. Las opiniones de huéspedes destacan que se puede
+      ir caminando a la playa, almacenes y restaurantes.
+    </p>
+    <div class="flex flex-col gap-2 sm:flex-row lg:flex-col">
+      <a
+        href={site.contact.googleMapsDirections}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}
+      >
+        Cómo llegar
+        <span class="sr-only"> (abre Google Maps en otra pestaña)</span>
+      </a>
+      <a
+        href={site.contact.googleMaps}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={cn(
+          buttonVariants({ variant: "outline", size: "lg" }),
+          "h-11 px-5"
+        )}
+      >
+        Ver en Google Maps
+        <span class="sr-only"> (se abre en otra pestaña)</span>
+      </a>
+    </div>
+  </div>
+  <div class="aspect-square overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/10 sm:aspect-video">
+    <iframe
+      src={mapEmbed}
+      title="Mapa de Google con la ubicación de Cabañas Paradise Chapadmalal"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+      class="size-full border-0"
+    ></iframe>
+  </div>
+</div>

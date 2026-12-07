@@ -1,66 +1,154 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Hero from "../components/hero.astro";
-import Features from "../components/features.astro";
+import { getImage, Image } from "astro:assets"
+import Layout from "@/layouts/Layout.astro"
+import Amenities from "@/components/Amenities.astro"
+import CabinCards from "@/components/CabinCards.astro"
+import Hero from "@/components/Hero.astro"
+import Location from "@/components/Location.astro"
+import Reels from "@/components/Reels.astro"
+import Reviews from "@/components/Reviews.astro"
+import SectionHeading from "@/components/SectionHeading.astro"
+import { InquiryForm } from "@/components/InquiryForm"
+import { gardenPhoto, heroPhoto } from "@/data/photos"
+import { gardenText, site, SITE_URL } from "@/data/site"
+import { lodgingBusiness, website } from "@/lib/structured-data"
 
-import { Image } from "astro:assets";
-import fogonero from "../images/casa-paradise/fogonero.png";
-import Opiniones from "../components/opiniones.astro";
-import Mapa from "../components/Mapa.astro";
-import ReelIg from "../components/reel-ig.astro";
-
-const reels = [
-  {
-    url: "https://www.instagram.com/reel/DDe7CMVR5dP/?igsh=YWFkdGR5bWlhbGo5",
-    version: "14",
-    containerClass: "flex flex-block justify-center items-center",
-  },
-  {
-    url: "https://www.instagram.com/reel/DFX84JUR3G_/?igsh=MWNjendxdmk5NWltZQ==",
-    version: "14",
-    containerClass: "flex flex-block justify-center items-center",
-  },
-  {
-    url: "https://www.instagram.com/reel/CzYaTLPrh3e/?igsh=dDg5ZmlyZnlpM29v",
-    version: "14",
-    containerClass: "flex flex-block justify-center items-center",
-  },
-];
+const heroImage = await getImage({
+  src: heroPhoto.src,
+  width: 1600,
+  format: "jpeg",
+})
+const jsonLd = [
+  lodgingBusiness(new URL(heroImage.src, SITE_URL).href),
+  website(),
+]
 ---
 
-<Layout>
+<Layout
+  title={site.name}
+  description={site.description}
+  path="/"
+  markdownPath="/index.md"
+  jsonLd={jsonLd}
+>
   <Hero />
-  <Features />
-  <div class="flex flex-row flex-wrap gap-4 justify-around items-center mb-8">
-    {
-      reels.map((reel) => (
-        <ReelIg
-          url={reel.url}
-          version={reel.version}
-          containerClass={reel.containerClass}
-        />
-      ))
-    }
-  </div>
-  <section
-    class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:p-12 md:gap-4 md:h-screen"
-  >
-    <div class="h-full w-full overflow-hidden">
-      <Image
-        src={fogonero}
-        alt="Fogonero"
-        class="h-full w-full object-cover"
-        loading="eager"
-        decoding="sync"
-      />
+
+  <section aria-labelledby="cabanas-titulo" id="cabanas" class="scroll-mt-20">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <SectionHeading
+        id="cabanas-titulo"
+        eyebrow="Alojamiento"
+        title="Tres cabañas, un mismo jardín"
+      >
+        <p class="mt-3 text-pretty text-muted-foreground">
+          Para 2, 4 y 6 personas. Elegí la que mejor se adapte a tu grupo.
+        </p>
+      </SectionHeading>
+      <CabinCards />
     </div>
-    <p class="p-8 text-center text-xl md:text-3xl font-light">
-      El jardín de uso común con plantas, árboles, parrilla y fogonero, ofrece
-      un ambiente rodeado de naturaleza para disfrutar entre los huéspedes.
-      Nuestro propósito es brindar un trato cercano, un ambiente relajado y
-      familiar.
-    </p>
   </section>
-  <Opiniones />
-  <Mapa />
+
+  <section
+    aria-labelledby="servicios-titulo"
+    id="servicios"
+    class="scroll-mt-20 bg-muted/40"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <SectionHeading
+        id="servicios-titulo"
+        eyebrow="Servicios"
+        title="Todo lo que necesitás para descansar"
+      />
+      <Amenities />
+    </div>
+  </section>
+
+  <section aria-labelledby="jardin-titulo" id="jardin" class="scroll-mt-20">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 md:grid-cols-2 md:gap-12 md:py-24">
+      <div class="aspect-4/5 overflow-hidden rounded-xl bg-muted md:aspect-3/4">
+        <Image
+          src={gardenPhoto.src}
+          alt={gardenPhoto.alt}
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 1152px) 528px, (min-width: 768px) 50vw, 100vw"
+          class="size-full object-cover"
+        />
+      </div>
+      <div>
+        <p class="mb-2 text-sm font-medium tracking-wide text-muted-foreground uppercase">
+          El jardín
+        </p>
+        <h2
+          id="jardin-titulo"
+          class="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+        >
+          Parrilla y fogonero para compartir
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground">
+          {gardenText}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="reels-titulo"
+    id="reels"
+    class="scroll-mt-20 bg-muted/40"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <SectionHeading
+        id="reels-titulo"
+        eyebrow="Instagram"
+        title="Mirá cómo es estar acá"
+      />
+      <Reels />
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="opiniones-titulo"
+    id="opiniones"
+    class="scroll-mt-20"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <SectionHeading
+        id="opiniones-titulo"
+        eyebrow="Opiniones"
+        title="Lo que dicen los huéspedes"
+      />
+      <Reviews />
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="ubicacion-titulo"
+    id="ubicacion"
+    class="scroll-mt-20 bg-muted/40"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <SectionHeading
+        id="ubicacion-titulo"
+        eyebrow="Ubicación"
+        title="Dónde estamos"
+      />
+      <Location />
+    </div>
+  </section>
+
+  <section aria-labelledby="consulta-titulo" id="consulta" class="scroll-mt-20">
+    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
+      <SectionHeading
+        id="consulta-titulo"
+        eyebrow="Consultas"
+        title="Consultá disponibilidad"
+      >
+        <p class="mt-3 text-pretty text-muted-foreground">
+          Completá los datos y armamos el mensaje para que lo envíes por
+          WhatsApp a {site.hosts}. Ellos te confirman disponibilidad y precio.
+        </p>
+      </SectionHeading>
+      <InquiryForm client:idle />
+    </div>
+  </section>
 </Layout>

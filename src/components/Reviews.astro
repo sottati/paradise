@@ -1,0 +1,77 @@
+---
+import { StarIcon } from "lucide-react"
+import { formatDate, reviews, reviewsSummary, site } from "@/data/site"
+
+const ratingText = reviewsSummary.rating.toLocaleString("es-AR")
+const fill = `${(reviewsSummary.rating / 5) * 100}%`
+---
+
+<div class="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr]">
+  <div>
+    <a
+      href={site.contact.googleMaps}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group inline-flex items-center gap-4 rounded-xl p-1 -m-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      <span class="font-heading text-6xl font-semibold" aria-hidden="true">
+        {ratingText}
+      </span>
+      <span class="flex flex-col gap-1">
+        <span
+          class="relative inline-flex text-2xl leading-none"
+          aria-hidden="true"
+        >
+          <span class="text-neutral-300">★★★★★</span>
+          <span
+            class="absolute inset-y-0 left-0 overflow-hidden text-amber-500"
+            style={`width: ${fill}`}
+          >
+            ★★★★★
+          </span>
+        </span>
+        <span class="text-sm underline-offset-4 group-hover:underline">
+          <span class="sr-only">Calificación de {ratingText} sobre 5, </span>
+          {reviewsSummary.count} opiniones en {reviewsSummary.source}
+          <span class="sr-only"> (se abre en otra pestaña)</span>
+        </span>
+      </span>
+    </a>
+    <p class="mt-2 text-xs text-muted-foreground">
+      Dato consultado el {formatDate(reviewsSummary.checkedOn)}.
+    </p>
+    <h3 class="mt-8 font-heading text-lg font-semibold">
+      Resumen de opiniones
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+      {reviewsSummary.summary}
+    </p>
+    <p class="mt-2 text-xs text-muted-foreground">
+      {reviewsSummary.summaryAttribution}.
+    </p>
+  </div>
+
+  <ul role="list" class="grid gap-4 sm:grid-cols-2">
+    {reviews.map((review) => (
+      <li>
+        <figure class="flex h-full flex-col gap-3 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+          <p class="flex gap-0.5 text-amber-500">
+            <span class="sr-only">{review.rating} de 5 estrellas</span>
+            {Array.from({ length: review.rating }).map(() => (
+              <StarIcon aria-hidden="true" className="size-4 fill-current" />
+            ))}
+          </p>
+          <blockquote
+            class="text-sm leading-relaxed text-pretty"
+            lang={review.language === "en" ? "en" : undefined}
+          >
+            <p>{review.text}</p>
+          </blockquote>
+          <figcaption class="mt-auto text-sm font-semibold">
+            {review.author}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
