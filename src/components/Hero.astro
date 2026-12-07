@@ -1,0 +1,59 @@
+---
+import { cn } from "cn"
+import { Image } from "astro:assets"
+import { buttonVariants } from "@/components/ui/button"
+import { heroPhoto } from "@/data/photos"
+---
+
+<section
+  aria-labelledby="hero-titulo"
+  class="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-neutral-900 text-white md:min-h-[min(calc(100svh-4rem),56rem)]"
+>
+  <Image
+    src={heroPhoto.src}
+    alt={heroPhoto.alt}
+    widths={[640, 960, 1280, 1600, 2048]}
+    sizes="100vw"
+    priority
+    class="absolute inset-0 -z-20 size-full object-cover"
+  />
+  <div
+    class="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/45 to-black/10"
+    aria-hidden="true"
+  ></div>
+  <div class="mx-auto w-full max-w-6xl px-4 pt-24 pb-12 sm:px-6 md:pb-20 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
+    <p class="mb-3 text-sm font-medium tracking-wide text-white/90 uppercase">
+      Chapadmalal, Buenos Aires
+    </p>
+    <h1
+      id="hero-titulo"
+      class="max-w-3xl font-heading text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl md:text-7xl"
+    >
+      Cabañas de mar en Chapadmalal
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg text-pretty text-white/90 sm:text-xl">
+      El lugar perfecto para pasar vacaciones o disfrutar de unos días de
+      descanso con familia y amigos, entre el campo y el mar.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a
+        href="#consulta"
+        class={cn(
+          buttonVariants({ size: "lg" }),
+          "h-12 bg-white px-6 text-base text-neutral-900 hover:bg-white/90"
+        )}
+      >
+        Consultar disponibilidad
+      </a>
+      <a
+        href="#cabanas"
+        class={cn(
+          buttonVariants({ variant: "outline", size: "lg" }),
+          "h-12 border-white/70 bg-transparent px-6 text-base text-white hover:bg-white/10 hover:text-white"
+        )}
+      >
+        Ver las cabañas
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  id: string
+  eyebrow?: string
+  title: string
+  level?: "h1" | "h2"
+}
+
+const { id, eyebrow, title, level = "h2" } = Astro.props
+const Tag = level
+---
+
+<div class="mb-8 max-w-2xl md:mb-10">
+  {eyebrow && (
+    <p class="mb-2 text-sm font-medium tracking-wide text-muted-foreground uppercase">
+      {eyebrow}
+    </p>
+  )}
+  <Tag
+    id={id}
+    class="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+  >
+    {title}
+  </Tag>
+  <slot />
+</div>

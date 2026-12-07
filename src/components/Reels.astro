@@ -1,0 +1,78 @@
+---
+import { cn } from "cn"
+import { PlayIcon } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { reels, reelUrl, site } from "@/data/site"
+---
+
+<ul role="list" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {reels.map((reel, i) => (
+    <li class="reel mx-auto w-full max-w-sm" data-reel-id={reel.id}>
+      <div class="reel-frame flex aspect-9/16 max-h-[36rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-xl bg-linear-to-br from-neutral-800 to-neutral-950 p-6 text-center text-white">
+        <PlayIcon aria-hidden="true" className="size-10 opacity-90" />
+        <p class="font-heading text-lg font-semibold">Reel {i + 1}</p>
+        <p class="text-sm text-white/80">
+          Se carga desde Instagram cuando lo pidas.
+        </p>
+        <button
+          type="button"
+          class={cn(
+            buttonVariants({ size: "lg" }),
+            "reel-load h-11 bg-white px-5 text-neutral-900 hover:bg-white/90"
+          )}
+        >
+          Ver aquí<span class="sr-only"> el reel {i + 1} de Instagram</span>
+        </button>
+      </div>
+      <a
+        href={reelUrl(reel.id)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 inline-block text-sm underline underline-offset-4 hover:text-muted-foreground"
+      >
+        Abrir el reel {i + 1} en Instagram
+        <span class="sr-only"> (se abre en otra pestaña)</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="mt-8 text-center">
+  <a
+    href={site.contact.instagram}
+    target="_blank"
+    rel="noopener noreferrer"
+    class={cn(
+      buttonVariants({ variant: "outline", size: "lg" }),
+      "h-auto min-h-11 px-5 py-2 whitespace-normal"
+    )}
+  >
+    Seguinos en Instagram {site.contact.instagramHandle}
+    <span class="sr-only"> (se abre en otra pestaña)</span>
+  </a>
+</p>
+
+<script>
+  import { reels } from "@/data/site"
+
+  // Carga el iframe de Instagram sólo cuando la persona lo pide: evita
+  // scripts y descargas de terceros al abrir la página.
+  for (const item of document.querySelectorAll<HTMLElement>(".reel")) {
+    const button = item.querySelector<HTMLButtonElement>(".reel-load")
+    const frame = item.querySelector<HTMLElement>(".reel-frame")
+    const id = item.dataset.reelId
+    const reel = reels.find((r) => r.id === id)
+    if (!button || !frame || !reel) continue
+    button.addEventListener("click", () => {
+      const iframe = document.createElement("iframe")
+      iframe.src = `https://www.instagram.com/reel/${reel.id}/embed/`
+      iframe.title = reel.title
+      iframe.loading = "lazy"
+      iframe.allow = "encrypted-media; picture-in-picture; web-share"
+      iframe.className = "size-full border-0 bg-white"
+      frame.replaceChildren(iframe)
+      frame.classList.remove("p-6")
+      frame.classList.add("p-0")
+      iframe.focus()
+    })
+  }
+</script>
