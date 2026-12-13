@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets';
+import { ChevronLeft, ChevronRight, Expand } from '@lucide/astro';
+import type { Imagen } from '../../data/cabanas';
+
+interface Props {
+  fotos: Imagen[];
+  nombre: string;
+}
+const { fotos, nombre } = Astro.props;
+const preview = await getImage({ src: fotos[0].src, width: 136, height: 136, format: 'webp' });
+const slides = await Promise.all(
+  fotos.map(async ({ src, alt }) => ({
+    url: (await getImage({ src, width: 960, format: 'webp', quality: 79 })).src,
+    alt,
+  })),
+);
+---
+
+<section class="gallery" aria-label={`Fotos de ${nombre}`} data-gallery={JSON.stringify(slides)}>
+  <button type="button" class="enlarge" aria-label="Ampliar foto">
+    <img class="preview" src={preview.src} alt="" fetchpriority="low" draggable="false" />
+    <img class="photo" alt={slides[0].alt} decoding="async" fetchpriority="high" draggable="false" />
+    <span class="expand" aria-hidden="true">
+      <Expand size={17} />
+    </span>
+  </button>
+  <span class="counter" aria-live="polite" aria-atomic="true">
+    1 / {slides.length}
+  </span>
+  <div class="gallery-arrows">
+    <button class="circle" data-step="-1" aria-label="Foto anterior">
+      <ChevronLeft size={20} />
+    </button>
+    <button class="circle" data-step="1" aria-label="Foto siguiente">
+      <ChevronRight size={20} />
+    </button>
+  </div>
+</section>

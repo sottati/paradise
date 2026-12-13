@@ -5,8 +5,19 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
+  devToolbar: { enabled: false },
   integrations: [],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: { include: ['three'] },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('/node_modules/three/')) return 'three';
+          },
+        },
+      },
+    },
   },
 });
