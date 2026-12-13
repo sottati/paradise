@@ -1,66 +1,45 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Hero from "../components/hero.astro";
-import Features from "../components/features.astro";
-
-import { Image } from "astro:assets";
-import fogonero from "../images/casa-paradise/fogonero.png";
-import Opiniones from "../components/opiniones.astro";
-import Mapa from "../components/Mapa.astro";
-import ReelIg from "../components/reel-ig.astro";
-
-const reels = [
-  {
-    url: "https://www.instagram.com/reel/DDe7CMVR5dP/?igsh=YWFkdGR5bWlhbGo5",
-    version: "14",
-    containerClass: "flex flex-block justify-center items-center",
-  },
-  {
-    url: "https://www.instagram.com/reel/DFX84JUR3G_/?igsh=MWNjendxdmk5NWltZQ==",
-    version: "14",
-    containerClass: "flex flex-block justify-center items-center",
-  },
-  {
-    url: "https://www.instagram.com/reel/CzYaTLPrh3e/?igsh=dDg5ZmlyZnlpM29v",
-    version: "14",
-    containerClass: "flex flex-block justify-center items-center",
-  },
-];
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '../styles/explore/landing.css';
+import Header from '../components/explore/Header.astro';
+import Garden from '../components/explore/Garden.astro';
+import Panels from '../components/explore/Panels.astro';
 ---
 
-<Layout>
-  <Hero />
-  <Features />
-  <div class="flex flex-row flex-wrap gap-4 justify-around items-center mb-8">
-    {
-      reels.map((reel) => (
-        <ReelIg
-          url={reel.url}
-          version={reel.version}
-          containerClass={reel.containerClass}
-        />
-      ))
-    }
-  </div>
-  <section
-    class="grid grid-cols-1 md:grid-cols-2 items-center justify-center md:p-12 md:gap-4 md:h-screen"
-  >
-    <div class="h-full w-full overflow-hidden">
-      <Image
-        src={fogonero}
-        alt="Fogonero"
-        class="h-full w-full object-cover"
-        loading="eager"
-        decoding="sync"
-      />
-    </div>
-    <p class="p-8 text-center text-xl md:text-3xl font-light">
-      El jardín de uso común con plantas, árboles, parrilla y fogonero, ofrece
-      un ambiente rodeado de naturaleza para disfrutar entre los huéspedes.
-      Nuestro propósito es brindar un trato cercano, un ambiente relajado y
-      familiar.
-    </p>
-  </section>
-  <Opiniones />
-  <Mapa />
-</Layout>
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf7ed" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Paradise Chapadmalal · Cabañas de mar</title>
+    <meta
+      name="description"
+      content="Recorré Paradise Chapadmalal en 3D. Conocé las cabañas para 2, 4 y 6 personas, el jardín con fogonero y las fotos de cada alojamiento. Consultá disponibilidad."
+    />
+    <link rel="canonical" href="https://paradisechapadmalal.com/" />
+    <meta property="og:title" content="Cabañas Paradise Chapadmalal" />
+    <meta
+      property="og:description"
+      content="Tres cabañas de madera y un jardín compartido entre el campo y el mar. Explorá el complejo en 3D."
+    />
+    <meta property="og:url" content="https://paradisechapadmalal.com/" />
+    <meta property="og:image" content="https://paradisechapadmalal.com/scene/garden.webp" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#explorar">
+      Ir a las cabañas
+    </a>
+    <Header />
+    <Garden />
+    <Panels />
+    <script>
+      import { explore } from '../scene/explore';
+      explore();
+    </script>
+  </body>
+</html>

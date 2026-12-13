@@ -1,0 +1,7 @@
+[
+  { "name": "garden-phone", "width": 768, "height": 1640, "maxAspect": 0.62 },
+  { "name": "garden-tablet", "width": 928, "height": 1232, "maxAspect": 0.82 },
+  { "name": "garden-square", "width": 1328, "height": 1160, "maxAspect": 1.21 },
+  { "name": "garden", "width": 1680, "height": 1040, "maxAspect": 1.68 },
+  { "name": "garden-wide", "width": 2340, "height": 860, "maxAspect": null }
+]

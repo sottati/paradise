@@ -1,0 +1,178 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Camera,
+  CookingPot,
+  FlameKindling,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Trees,
+  Tv,
+  Users,
+  Wifi,
+  X,
+} from '@lucide/astro';
+import { cabanas, jardin } from '../../data/cabanas';
+import { instagram, whatsapp, mapa, mapaInsertado, opiniones } from '../../data/contacto';
+import { resenas } from '../../data/opiniones';
+import Gallery from './Gallery.astro';
+import '../../styles/explore/panels.css';
+
+const services = [
+  { Icon: FlameKindling, title: 'Parrilla y fogonero', copy: 'De uso compartido, en el jardín.' },
+  { Icon: Wifi, title: 'Wi-Fi', copy: 'Fibra óptica e internet satelital en las tres cabañas.' },
+  { Icon: Tv, title: 'Smart TV', copy: 'Televisión satelital y acceso a aplicaciones de streaming.' },
+  { Icon: Sparkles, title: 'Atención de los dueños', copy: 'Servicio de blanco y limpieza opcional.' },
+  {
+    Icon: ShieldCheck,
+    title: 'Predio cerrado',
+    copy: 'Cerco natural, cámaras, iluminación con sensor de movimiento y alarma individual en cada cabaña.',
+  },
+];
+const highlights = [
+  { Icon: CookingPot, name: 'Cocina' },
+  { Icon: Wifi, name: 'Wi-Fi' },
+  { Icon: Tv, name: 'Smart TV' },
+  { Icon: Trees, name: 'Jardín compartido' },
+  { Icon: FlameKindling, name: 'Parrilla y fogonero' },
+];
+---
+
+<dialog id="details" class="details">
+  <button type="button" class="close circle" aria-label="Cerrar" data-close autofocus>
+    <X size={20} />
+  </button>
+  <div class="detail-content">
+    {cabanas.map((c, i) => {
+      const next = cabanas[(i + 1) % cabanas.length];
+      return (
+        <article data-page={c._id} hidden>
+          <Gallery fotos={c.imagenes} nombre={c.nombreCompleto} />
+          <div class="copy">
+            <p class="eyebrow">
+              <Users size={17} /> Hasta {c.capacidad}
+            </p>
+            <h2 id={`title-${c._id}`}>{c.nombreCompleto}</h2>
+            <p>{c.descripcion}</p>
+            <ul class="amenities">
+              {highlights.map(({ Icon, name }) => (
+                <li>
+                  <Icon size={18} />
+                  {name}
+                </li>
+              ))}
+            </ul>
+            <a class="ink-button" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={19} /> Consultar disponibilidad <ArrowUpRight size={17} />
+            </a>
+            <a href={`/cabanas/${next.slug.current}/`} class="text-link next-cabin" data-panel={next._id}>
+              Ver {next.nombreCompleto} <ArrowRight size={18} />
+            </a>
+          </div>
+        </article>
+      );
+    })}
+    <article data-page="complejo" hidden>
+      <Gallery fotos={jardin} nombre="el complejo" />
+      <div class="copy">
+        <p class="eyebrow">
+          <Trees size={17} /> Paradise Chapadmalal
+        </p>
+        <h2 id="title-complejo">El complejo</h2>
+        <p>
+          En el jardín de entrada, frente a Casa Paradise, podés leer a la sombra del sauce, almorzar bajo la
+          pérgola o reunirte junto al fuego. Al fondo, un sendero entre flores lleva a Rincón y Del Mar.
+        </p>
+        <ul class="services">
+          {services.map(({ Icon, title, copy }) => (
+            <li>
+              <Icon size={21} />
+              <div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a class="ink-button" href={whatsapp} target="_blank" rel="noopener noreferrer">
+          Consultar disponibilidad <ArrowUpRight size={18} />
+        </a>
+        <a class="text-link next-cabin" href={instagram} target="_blank" rel="noopener noreferrer">
+          <Camera size={18} /> @paradisechapadmalal <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </article>
+    <article data-page="ubicacion" hidden>
+      <div class="copy info">
+        <p class="eyebrow">
+          <MapPin size={17} /> Buenos Aires, Argentina
+        </p>
+        <h2 id="title-ubicacion">Cómo llegar</h2>
+        <p>Estamos en la calle 729, entre las calles 6 y 8, en Playa Chapadmalal.</p>
+        <div class="map">
+          <iframe
+            data-src={mapaInsertado}
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de Cabañas Paradise Chapadmalal en Google Maps"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <a class="ink-button" href={mapa} target="_blank" rel="noopener noreferrer">
+          <Navigation size={17} /> Abrir en Google Maps <ArrowUpRight size={17} />
+        </a>
+        <p class="map-note">
+          El recorrido 3D es ilustrativo. Usá el mapa para ver la ubicación exacta del complejo.
+        </p>
+      </div>
+    </article>
+    <article data-page="opiniones" hidden>
+      <div class="copy info">
+        <p class="eyebrow">
+          <Star size={16} fill="currentColor" /> 4,8 de 5 en Google Maps
+        </p>
+        <h2 id="title-opiniones">Opiniones</h2>
+        <div class="reviews">
+          {resenas.map((r) => (
+            <figure>
+              <figcaption>
+                {r.nombre}
+                <span aria-label={`${r.estrellas} de 5 estrellas`} role="img">
+                  {'★'.repeat(r.estrellas)}
+                </span>
+              </figcaption>
+              <blockquote lang={r.nombre === 'Reed' ? 'en' : 'es'}>{r.texto}</blockquote>
+            </figure>
+          ))}
+        </div>
+        <a class="ink-button" href={opiniones} target="_blank" rel="noopener noreferrer">
+          Ver opiniones en Google Maps <ArrowUpRight size={17} />
+        </a>
+      </div>
+    </article>
+  </div>
+</dialog>
+
+<dialog id="photo-viewer" class="viewer" aria-label="Foto ampliada">
+  <button type="button" class="circle close" aria-label="Cerrar foto" data-close autofocus>
+    <X size={22} />
+  </button>
+  <button type="button" class="circle" data-step="-1" aria-label="Foto anterior">
+    <ArrowLeft size={21} />
+  </button>
+  <figure>
+    <img alt="" draggable="false" />
+    <figcaption aria-live="polite">
+      <span></span>
+      <span class="counter"></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="circle" data-step="1" aria-label="Foto siguiente">
+    <ArrowRight size={21} />
+  </button>
+</dialog>

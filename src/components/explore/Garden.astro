@@ -1,0 +1,97 @@
+---
+import { Plus, Minus, Scan, Sun, Moon, Volume2, VolumeX, MoveHorizontal } from '@lucide/astro';
+import { cabanas } from '../../data/cabanas';
+import posters from '../../scene/posters.json';
+---
+
+<main id="explorar" aria-label="Recorrido por Paradise Chapadmalal">
+  <div class="landscape" id="landscape" role="group" aria-label="Mapa interactivo del complejo">
+    <picture class="backdrop" aria-hidden="true">
+      {posters.map(({ name, maxAspect }) => (
+        <source
+          media={maxAspect ? `(max-aspect-ratio: ${Math.round(maxAspect * 100)}/100)` : undefined}
+          srcset={`/scene/${name}.webp`}
+        />
+      ))}
+      <img src="/scene/garden.webp" fetchpriority="high" alt="" draggable="false" />
+    </picture>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="air" aria-hidden="true">
+      <div class="horizon">
+        <div class="gulls">
+          {[22, 16, 13].map((width) => (
+            <svg width={width} viewBox="0 0 24 7">
+              <path fill="currentColor" d="M0 1Q7 .5 12 4Q16 -1 24 1Q16 1 12.3 6.7Q7 2.7 0 1Z" />
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div class="hearth">
+        {[-8, 5, -3, 9, 0, 3].map((x, i) => (
+          <span style={`--drift:${x}px;animation-delay:-${i * 0.43}s`}></span>
+        ))}
+      </div>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div
+      id="orbit"
+      aria-hidden="true"
+      role="group"
+      aria-label="Vista en 3D"
+      aria-describedby="orbit-help"
+    ></div>
+    <span id="orbit-help" class="sr-only">
+      Usá las flechas para girar, más y menos para cambiar el zoom e Inicio para volver a la vista inicial. Con
+      Tab podés recorrer las cabañas.
+    </span>
+    {cabanas.map((c) => (
+      <div class="marker" data-marker={c._id}>
+        <span class="leader" aria-hidden="true"></span>
+        <a
+          class="house-label"
+          href={`/cabanas/${c.slug.current}/`}
+          data-panel={c._id}
+          aria-label={`Ver ${c.nombreCompleto}, hasta ${c.capacidad}`}
+        >
+          <span>{c.nombreCompleto}</span>
+          <span class="plus">
+            <Plus size={16} stroke-width={2.1} />
+          </span>
+        </a>
+      </div>
+    ))}
+  </div>
+  <footer class="map-controls" aria-label="Controles del recorrido">
+    <div class="ambience">
+      <div class="time-toggle" role="group" aria-label="Iluminación">
+        <button aria-pressed="true" data-sky="day" aria-label="Día" title="Día">
+          <Sun size={21} />
+        </button>
+        <button aria-pressed="false" data-sky="night" aria-label="Noche" title="Noche">
+          <Moon size={19} />
+        </button>
+      </div>
+      <button class="circle sound" aria-pressed="false" aria-label="Sonido ambiente" title="Sonido ambiente">
+        <VolumeX size={21} />
+        <Volume2 size={21} />
+      </button>
+    </div>
+    <p class="hint">
+      <MoveHorizontal size={20} stroke-width={1.75} />
+      Arrastrá para explorar
+    </p>
+    <div class="view-tools" role="group" aria-label="Perspectiva">
+      <div class="zoom">
+        <button data-move="in" aria-label="Acercar" title="Acercar">
+          <Plus size={21} />
+        </button>
+        <button data-move="out" aria-label="Alejar" title="Alejar">
+          <Minus size={21} />
+        </button>
+      </div>
+      <button class="circle" data-move="reset" aria-label="Restablecer vista" title="Restablecer vista">
+        <Scan size={21} />
+      </button>
+    </div>
+  </footer>
+</main>
